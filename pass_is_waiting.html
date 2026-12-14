@@ -1,0 +1,732 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Something ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --pink: #f49abd;
+  --deep-pink: #e77da8;
+  --light-pink: #ffe4ef;
+  --text: #74465c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, #ffe7f0, #fbd4e5, #fcecf3, #f7d4e5);
+  background-size: 300% 300%;
+  animation: gradient 14s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  padding: 20px;
+}
+
+@keyframes gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+#floaties {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.floaty {
+  position: absolute;
+  bottom: -50px;
+  opacity: .45;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0) rotate(0deg); opacity: 0; }
+  15% { opacity: .5; }
+  to { transform: translateY(-115vh) rotate(35deg); opacity: 0; }
+}
+
+.card {
+  width: min(100%, 480px);
+  min-height: 440px;
+  position: relative;
+  z-index: 1;
+  padding: 32px 24px;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 30px;
+  background: rgba(255,255,255,.72);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 18px 55px rgba(173, 91, 128, .15);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.screen {
+  width: 100%;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  animation: appear .45s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: clamp(25px, 7vw, 34px);
+  margin: 10px 0;
+  line-height: 1.25;
+}
+
+p {
+  line-height: 1.6;
+}
+
+.subtitle {
+  color: #a4778d;
+  margin: 5px 0 20px;
+}
+
+.mochi {
+  width: 145px;
+  height: 120px;
+  border-radius: 48% 48% 43% 43%;
+  background: #fff;
+  position: relative;
+  margin: 12px auto 22px;
+  box-shadow: inset -8px -8px 0 #f8eaf0, 0 12px 25px #d69ab5;
+  animation: bounce 2.5s ease-in-out infinite;
+}
+
+.mochi:before,
+.mochi:after {
+  content: "";
+  position: absolute;
+  top: 52px;
+  width: 10px;
+  height: 13px;
+  border-radius: 50%;
+  background: #704b5a;
+}
+
+.mochi:before { left: 43px; }
+.mochi:after { right: 43px; }
+
+.face {
+  position: absolute;
+  top: 75px;
+  left: 0;
+  right: 0;
+  font-size: 17px;
+  color: #e58cae;
+}
+
+.blush {
+  position: absolute;
+  top: 69px;
+  width: 18px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffc5d9;
+}
+
+.blush.left { left: 23px; }
+.blush.right { right: 23px; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  border-radius: 18px;
+  padding: 13px 23px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .2s, background .2s, box-shadow .2s;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+.primary {
+  color: white;
+  background: var(--deep-pink);
+  box-shadow: 0 6px 15px rgba(231,125,168,.25);
+}
+
+.primary:hover {
+  background: #d96e9a;
+}
+
+.secondary {
+  color: var(--text);
+  background: #f8e2ec;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #d96e9a;
+  outline-offset: 3px;
+}
+
+input {
+  width: 100%;
+  max-width: 290px;
+  padding: 14px;
+  margin: 12px 0;
+  border: 2px solid #f3c5d8;
+  border-radius: 15px;
+  background: rgba(255,255,255,.8);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  text-align: center;
+}
+
+#error {
+  color: #d45e83;
+  min-height: 22px;
+  font-size: 14px;
+}
+
+.proposal-buttons {
+  min-height: 100px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+#yesBtn {
+  font-size: 17px;
+  padding: 14px 28px;
+  transform-origin: center;
+}
+
+#noBtn {
+  background: #f5e4eb;
+  color: #805b6d;
+}
+
+#question {
+  font-size: clamp(23px, 6vw, 30px);
+}
+
+.counter {
+  font-size: 14px;
+  color: #b17b95;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.progress-track {
+  height: 8px;
+  width: 100%;
+  background: #f5dce7;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+#progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ef9abb, #d96e9a);
+  border-radius: inherit;
+  transition: width .3s ease;
+}
+
+.message-area {
+  min-height: 150px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+
+#message {
+  font-size: clamp(23px, 6vw, 32px);
+  font-weight: 900;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.message-nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.message-nav button {
+  flex: 1;
+}
+
+.small-button {
+  margin-top: 20px;
+  font-size: 13px;
+  padding: 9px 15px;
+}
+
+.heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 5;
+  animation: heartPop 1.4s ease-out forwards;
+}
+
+@keyframes heartPop {
+  0% { transform: translate(0,0) scale(.3); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) scale(1.5); opacity: 0; }
+}
+
+@media (max-width: 380px) {
+  .card { padding: 25px 17px; }
+  button { padding: 12px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="floaties"></div>
+
+<main class="card">
+
+  <!-- WELCOME -->
+  <section class="screen active" id="welcome">
+    <div class="mochi">
+      <div class="blush left"></div>
+      <div class="blush right"></div>
+      <div class="face">ᴗ</div>
+    </div>
+
+    <h1>Hiii there! ♡</h1>
+    <p class="subtitle">Someone made a little something for you.</p>
+    <button class="primary" onclick="showScreen('verify')">
+      Open it ♡
+    </button>
+  </section>
+
+  <!-- KEYWORD VERIFICATION -->
+  <section class="screen" id="verify">
+    <div style="font-size:45px">🔐</div>
+    <h1>Before we begin...</h1>
+    <p class="subtitle">There's a little secret keyword.</p>
+
+    <input
+      id="keyword"
+      type="password"
+      placeholder="Enter the keyword..."
+      autocomplete="off"
+    >
+
+    <div id="error"></div>
+
+    <button class="primary" onclick="verifyKeyword()">
+      Unlock ♡
+    </button>
+  </section>
+
+  <!-- PROPOSAL -->
+  <section class="screen" id="proposal">
+    <div style="font-size:55px">🥺</div>
+    <h1 id="question">So... one little question</h1>
+    <p class="subtitle">Please answer honestly ehehee.</p>
+
+    <div class="proposal-buttons">
+      <button class="primary" id="yesBtn" onclick="acceptProposal()">
+        YES! ♡
+      </button>
+
+      <button id="noBtn" onclick="noClicked()">
+        No
+      </button>
+    </div>
+
+    <p id="noMessage" class="subtitle" style="min-height:24px"></p>
+  </section>
+
+  <!-- YES CONFIRMATION -->
+  <section class="screen" id="confirmation">
+    <div style="font-size:65px">💗</div>
+    <h1>WAIT REALLY?!</h1>
+    <p class="subtitle">
+      AAAAAA thank youuu! ehehee ♡
+    </p>
+    <p>There's still something I want you to see...</p>
+    <button class="primary" onclick="startMessages()">
+      Continue ♡
+    </button>
+  </section>
+
+  <!-- MESSAGE PRESENTATION -->
+  <section class="screen" id="presentation">
+    <div class="counter" id="counter">1 / 64</div>
+
+    <div class="progress-track">
+      <div id="progress"></div>
+    </div>
+
+    <div class="message-area">
+      <div id="message">hi</div>
+    </div>
+
+    <div class="message-nav">
+      <button class="secondary" onclick="previousSlide()">← Back</button>
+      <button class="primary" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <button class="secondary small-button" onclick="showScreen('welcome')">
+      Return to Mochi
+    </button>
+  </section>
+
+</main>
+
+<script>
+/* =========================================
+   CUSTOM SETTINGS
+========================================= */
+
+// Change this if you want a different keyword.
+const SECRET = "waiting";
+
+// Your messages, in their original order.
+const messages = [
+  "hi",
+  "hey",
+  "hallow",
+  "wassup",
+  "astig ng gawa ko noh",
+  "dasai mochi keychain next talaga dapat ihh",
+  "but anyways",
+  "uhm hi",
+  "hehe",
+  "alam mo na diba",
+  "na ano",
+  "na ano kita",
+  "na",
+  "~",
+  "nananananananana",
+  "ykkkkkk",
+  "ihhh sabihin ko kaya",
+  "dito",
+  "or",
+  "maya",
+  "sheet mamaya nanaman",
+  ":(",
+  "umayyy ihhh",
+  "last 2 attempts ko",
+  "hnd ko nagawaaa",
+  "WAAAAAAAAAAAAAA",
+  "ihhhh",
+  "iyak nakoooo",
+  "dee jkk lng",
+  "maya na",
+  "sososo",
+  "the sender of this gift",
+  "well not kinda a message",
+  "wants",
+  "to",
+  "tell",
+  "you",
+  "na want ka nya kausapin",
+  "for something",
+  "something important",
+  "it's been multiple times",
+  "2x palang palaaa",
+  "but madami nayunn",
+  "I don't want to miss the chance",
+  "I can't wait anymore",
+  "I don't want to be",
+  "someone",
+  "who didn't know if there were a chance",
+  "a chance that if",
+  "if there's a world",
+  "that we",
+  "were",
+  "together",
+  "~",
+  "please",
+  "give me a chance",
+  "give me a single signal",
+  "please pretty please cutieeee please",
+  "it's almost the end of the year",
+  "soooo",
+  "that's alll ehehehe btww",
+  "give him a tap or a signal if you wish to continue",
+  "ginawa nya to kasi hnd nya masabi sa chat even irl",
+  "poor guyy whomp whomp eheheehe"
+];
+
+/* =========================================
+   SCREEN NAVIGATION
+========================================= */
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+}
+
+/* =========================================
+   KEYWORD VERIFICATION
+========================================= */
+
+function verifyKeyword() {
+  const input = document.getElementById("keyword");
+  const error = document.getElementById("error");
+
+  if (input.value.trim().toLowerCase() === SECRET.toLowerCase()) {
+    error.textContent = "";
+    input.value = "";
+    showScreen("proposal");
+  } else {
+    error.textContent = "Hmm... that's not it. Try again! ♡";
+    input.value = "";
+    input.focus();
+  }
+}
+
+document.getElementById("keyword").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    verifyKeyword();
+  }
+});
+
+/* =========================================
+   YES / NO PROPOSAL
+========================================= */
+
+let noCount = 0;
+
+const noTexts = [
+  "No",
+  "Are you sure?",
+  "Really?",
+  "Pretty please?",
+  "Think about it 🥺",
+  "One more chance?",
+  "🥺"
+];
+
+function noClicked() {
+  noCount++;
+
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const noMessage = document.getElementById("noMessage");
+
+  const scale = Math.min(1 + noCount * 0.16, 2.2);
+  yesBtn.style.transform = `scale(${scale})`;
+
+  noBtn.textContent = noTexts[Math.min(noCount, noTexts.length - 1)];
+
+  const messages = [
+    "Oh... are you sure? 😭",
+    "Really really?",
+    "Pretty pleaseee?",
+    "Give it a thought 🥺",
+    "Okay okay... I'll wait."
+  ];
+
+  noMessage.textContent = messages[Math.min(noCount - 1, messages.length - 1)];
+
+  // The NO button remains clickable.
+}
+
+function acceptProposal() {
+  showScreen("confirmation");
+  heartExplosion();
+}
+
+/* =========================================
+   MESSAGE PRESENTATION
+========================================= */
+
+let currentSlide = 0;
+
+function startMessages() {
+  currentSlide = 0;
+  updateSlide();
+  showScreen("presentation");
+  heartExplosion();
+}
+
+function updateSlide() {
+  document.getElementById("message").textContent = messages[currentSlide];
+
+  document.getElementById("counter").textContent =
+    `${currentSlide + 1} / ${messages.length}`;
+
+  const percentage = ((currentSlide + 1) / messages.length) * 100;
+  document.getElementById("progress").style.width = percentage + "%";
+
+  const backButton = document.querySelector(".message-nav button:first-child");
+  const nextButton = document.querySelector(".message-nav button:last-child");
+
+  backButton.disabled = currentSlide === 0;
+  nextButton.textContent =
+    currentSlide === messages.length - 1 ? "End ♡" : "Next →";
+
+  backButton.style.opacity = currentSlide === 0 ? ".45" : "1";
+}
+
+function nextSlide() {
+  if (currentSlide < messages.length - 1) {
+    currentSlide++;
+    updateSlide();
+  } else {
+    showScreen("welcome");
+  }
+}
+
+function previousSlide() {
+  if (currentSlide > 0) {
+    currentSlide--;
+    updateSlide();
+  }
+}
+
+/* =========================================
+   KEYBOARD CONTROLS
+========================================= */
+
+document.addEventListener("keydown", event => {
+  const presentation = document.getElementById("presentation");
+
+  if (!presentation.classList.contains("active")) return;
+
+  if (event.key === "ArrowRight") nextSlide();
+  if (event.key === "ArrowLeft") previousSlide();
+
+  // Press F to toggle fullscreen.
+  if (event.key.toLowerCase() === "f") {
+    toggleFullscreen();
+  }
+});
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.();
+  } else {
+    document.exitFullscreen?.();
+  }
+}
+
+/* =========================================
+   MOBILE SWIPE NAVIGATION
+========================================= */
+
+let touchStartX = 0;
+let touchEndX = 0;
+
+const messageArea = document.querySelector(".message-area");
+
+messageArea.addEventListener("touchstart", event => {
+  touchStartX = event.changedTouches[0].screenX;
+}, { passive: true });
+
+messageArea.addEventListener("touchend", event => {
+  touchEndX = event.changedTouches[0].screenX;
+
+  const difference = touchEndX - touchStartX;
+
+  if (Math.abs(difference) > 55) {
+    if (difference < 0) nextSlide();
+    else previousSlide();
+  }
+}, { passive: true });
+
+/* =========================================
+   FLOATING HEARTS
+========================================= */
+
+const floaties = document.getElementById("floaties");
+
+function createFloaty() {
+  const item = document.createElement("div");
+  item.className = "floaty";
+  item.textContent = ["♡", "♥", "✧", "💕"][Math.floor(Math.random() * 4)];
+
+  item.style.left = Math.random() * 100 + "%";
+  item.style.fontSize = (15 + Math.random() * 20) + "px";
+  item.style.animationDuration = (7 + Math.random() * 8) + "s";
+
+  floaties.appendChild(item);
+
+  setTimeout(() => item.remove(), 16000);
+}
+
+setInterval(createFloaty, 650);
+
+/* =========================================
+   HEART EXPLOSION
+========================================= */
+
+function heartExplosion() {
+  const symbols = ["💗", "💕", "♡", "💖", "♥"];
+
+  for (let i = 0; i < 24; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = "50%";
+    heart.style.top = "50%";
+    heart.style.setProperty("--x", (Math.random() * 500 - 250) + "px");
+    heart.style.setProperty("--y", (Math.random() * 500 - 250) + "px");
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1500);
+  }
+}
+
+// Check that the message count is correct.
+console.log("Total slides:", messages.length);
+
+</script>
+
+</body>
+</html>
